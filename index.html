@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ขอนแก่นทศวรรษหน้า | Khon Kaen Next Decade</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Kanit', sans-serif; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .transition-all { transition: all 0.3s ease; }
+        
+        /* City Connect Animation */
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.1; transform: scale(1.1); }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 4s ease-in-out infinite;
+        }
+        .float-card {
+            animation: float 5s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Mind Map Line Animation */
+        @keyframes drawLine {
+            from { stroke-dashoffset: 1000; }
+            to { stroke-dashoffset: 0; }
+        }
+        .animate-draw {
+            stroke-dasharray: 1000;
+            animation: drawLine 3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-14 h-14 flex items-center justify-center overflow-hidden">
+                    <img src="image/logo.png" alt="โลโก้มูลนิธิขอนแก่นทศวรรษหน้า" class="w-full h-full object-contain">
+                </div>
+                <div>
+                    <span class="block font-bold text-xl leading-none">ขอนแก่นทศวรรษหน้า</span>
+                    <span class="text-[10px] uppercase tracking-widest text-red-600 font-bold">Khon Kaen Community</span>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#strategy" class="hover:text-red-600 transition-colors">ยุทธศาสตร์</a>
+                <a href="#dashboard" class="hover:text-red-600 transition-colors">ความคืบหน้า SDGs</a>
+                <a href="#news" class="hover:text-red-600 transition-colors">ข่าวสาร</a>
+                <a href="#footer" class="bg-red-600 text-white px-5 py-2 rounded-full hover:bg-red-700 shadow-lg transition-all">ติดต่อเรา</a>
+            </div>
+            <button class="md:hidden p-2" id="menu-btn"><i data-lucide="menu"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-red-50 -skew-x-12 transform translate-x-1/2 -z-10"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="inline-flex items-center space-x-2 bg-white border border-slate-200 px-3 py-1 rounded-full shadow-sm">
+                        <span class="flex h-2 w-2 rounded-full bg-red-500 animate-pulse"></span>
+                        <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">อีสานทศวรรษใหม่</span>
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-black text-slate-900 leading-tight">
+                        “ขอนแก่น”<br/><span class="text-red-600">เมืองแห่งโอกาส</span>
+                    </h1>
+                    <p class="text-xl text-slate-600 leading-relaxed max-w-lg">
+                        เดินหน้าสนับสนุนพลังองค์กร ชุมชน พลเมือง ก้าวไปสู่อนาคตที่ดีขึ้น ภายใต้กรอบ SDGs
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="bg-slate-900 text-white px-8 py-4 rounded-xl font-bold hover:bg-slate-800 shadow-xl flex items-center group transition-all">
+                            อ่านยุทธศาสตร์ <i data-lucide="chevron-right" class="ml-2 group-hover:translate-x-1"></i>
+                        </button>
+                        <button class="border-2 border-slate-200 text-slate-700 px-8 py-4 rounded-xl font-bold hover:bg-white transition-all">ร่วมขับเคลื่อนเมือง</button>
+                    </div>
+                </div>
+                
+                <div class="relative flex items-center justify-center py-12">
+                    <div class="relative w-full max-w-lg aspect-square flex items-center justify-center">
+                        
+                        <svg viewBox="0 0 400 400" class="absolute inset-0 w-full h-full z-0 pointer-events-none">
+                            <path d="M200,200 Q250,100 320,80" fill="none" stroke="#e2e8f0" stroke-width="2" class="animate-draw" />
+                            <path d="M200,200 Q150,120 80,110" fill="none" stroke="#e2e8f0" stroke-width="2" class="animate-draw" />
+                            <path d="M200,200 Q280,250 350,300" fill="none" stroke="#e2e8f0" stroke-width="2" class="animate-draw" />
+                            <path d="M200,200 Q120,280 60,320" fill="none" stroke="#e2e8f0" stroke-width="2" class="animate-draw" />
+                            
+                            <circle cx="320" cy="80" r="4" fill="#ef4444" class="animate-pulse" />
+                            <circle cx="80" cy="110" r="4" fill="#ef4444" class="animate-pulse" />
+                            <circle cx="350" cy="300" r="4" fill="#f59e0b" class="animate-pulse" />
+                            <circle cx="60" cy="320" r="4" fill="#64748b" class="animate-pulse" />
+                        </svg>
+
+                        <div class="relative z-20 group">
+                            <div class="bg-white p-6 rounded-[2.5rem] shadow-2xl border-4 border-red-50 flex flex-col items-center float-card">
+                                <div class="relative mb-4">
+                                    <i data-lucide="building-2" class="w-16 h-16 text-slate-900"></i>
+                                    <div class="absolute -top-1 -right-1 flex h-4 w-4">
+                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                                        <span class="relative inline-flex rounded-full h-4 w-4 bg-red-500"></span>
+                                    </div>
+                                </div>
+                                <span class="text-2xl font-black text-slate-900">KHON KAEN</span>
+                                <span class="text-[10px] font-bold tracking-[0.3em] text-red-600 uppercase">City Core</span>
+                            </div>
+                        </div>
+
+                        <div class="absolute top-[10%] right-[10%] z-10 transition-all hover:scale-110">
+                            <div class="bg-white/90 backdrop-blur shadow-lg border border-slate-100 p-4 rounded-2xl flex items-center space-x-3">
+                                <div class="bg-red-50 p-2 rounded-lg"><i data-lucide="trending-up" class="w-5 h-5 text-red-600"></i></div>
+                                <div>
+                                    <div class="text-[10px] font-bold text-slate-400 leading-none">STRATEGY</div>
+                                    <div class="text-sm font-bold text-slate-800">SMART ECONOMY</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="absolute top-[15%] left-[5%] z-10 transition-all hover:scale-110">
+                            <div class="bg-white/90 backdrop-blur shadow-lg border border-slate-100 p-4 rounded-2xl flex items-center space-x-3">
+                                <div class="bg-green-50 p-2 rounded-lg"><i data-lucide="leaf" class="w-5 h-5 text-green-600"></i></div>
+                                <div>
+                                    <div class="text-[10px] font-bold text-slate-400 leading-none">ENVIRONMENT</div>
+                                    <div class="text-sm font-bold text-slate-800">GREEN SPACES</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="absolute bottom-[15%] right-[5%] z-10 transition-all hover:scale-110">
+                            <div class="bg-white/90 backdrop-blur shadow-lg border border-slate-100 p-4 rounded-2xl flex items-center space-x-3">
+                                <div class="bg-blue-50 p-2 rounded-lg"><i data-lucide="cpu" class="w-5 h-5 text-blue-600"></i></div>
+                                <div>
+                                    <div class="text-[10px] font-bold text-slate-400 leading-none">TECHNOLOGY</div>
+                                    <div class="text-sm font-bold text-slate-800">DIGITAL HUB</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="absolute bottom-[10%] left-[10%] z-10 transition-all hover:scale-110">
+                            <div class="bg-white/90 backdrop-blur shadow-lg border border-slate-100 p-4 rounded-2xl flex items-center space-x-3">
+                                <div class="bg-yellow-50 p-2 rounded-lg"><i data-lucide="users" class="w-5 h-5 text-yellow-600"></i></div>
+                                <div>
+                                    <div class="text-[10px] font-bold text-slate-400 leading-none">COMMUNITY</div>
+                                    <div class="text-sm font-bold text-slate-800">CITIZEN POWER</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="py-16 bg-white border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="w-10 h-10 bg-red-500 rounded-lg mx-auto mb-4 flex items-center justify-center text-white font-bold">1</div>
+                    <div class="text-2xl font-black">85%</div>
+                    <div class="text-[10px] text-slate-500 uppercase font-bold">No Poverty</div>
+                </div>
+                <div class="text-center p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="w-10 h-10 bg-orange-500 rounded-lg mx-auto mb-4 flex items-center justify-center text-white font-bold">2</div>
+                    <div class="text-2xl font-black">70%</div>
+                    <div class="text-[10px] text-slate-500 uppercase font-bold">Zero Hunger</div>
+                </div>
+                <div class="text-center p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="w-10 h-10 bg-blue-400 rounded-lg mx-auto mb-4 flex items-center justify-center text-white font-bold">6</div>
+                    <div class="text-2xl font-black">95%</div>
+                    <div class="text-[10px] text-slate-500 uppercase font-bold">Clean Water</div>
+                </div>
+                <div class="text-center p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="w-10 h-10 bg-orange-600 rounded-lg mx-auto mb-4 flex items-center justify-center text-white font-bold">11</div>
+                    <div class="text-2xl font-black">60%</div>
+                    <div class="text-[10px] text-slate-500 uppercase font-bold">Sustainable Cities</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategic Timeline -->
+    <section id="strategy" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16"><h2 class="text-3xl font-black mb-4">ทิศทางการขับเคลื่อน</h2><div class="h-1.5 w-24 bg-red-600 rounded-full"></div></div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition-all group">
+                    <div class="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-red-600 transition-all text-red-600 group-hover:text-white"><i data-lucide="zap"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Quick Win</h3>
+                    <p class="text-xs font-bold text-red-600 mb-4 uppercase">พ.ศ. 2566</p>
+                    <p class="text-slate-600 mb-6 leading-relaxed">“มุ่งยุติความยากจนทุกรูปแบบในทุกที่” เน้นการแก้ไขปัญหาเร่งด่วนและเห็นผลทันที</p>
+                    <a href="#" class="font-bold text-sm inline-flex items-center">ดูรายละเอียด <i data-lucide="arrow-right" class="ml-1 w-4 h-4"></i></a>
+                </div>
+                <div class="bg-slate-900 p-8 rounded-3xl shadow-2xl text-white transform md:-translate-y-4 relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center mb-6"><i data-lucide="award"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Flagship</h3>
+                        <p class="text-xs font-bold text-yellow-400 mb-4 uppercase">พ.ศ. 2566-2568</p>
+                        <p class="text-slate-300 mb-6 leading-relaxed">“สร้างหลักประกันเรื่องน้ำ และสร้างโอกาสการเจริญเติบโต” โครงการสำคัญระดับจังหวัด</p>
+                        <a href="#" class="font-bold text-sm text-yellow-400 inline-flex items-center">โครงการสำคัญ <i data-lucide="arrow-right" class="ml-1 w-4 h-4"></i></a>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition-all group">
+                    <div class="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-slate-900 transition-all text-slate-600 group-hover:text-white"><i data-lucide="calendar"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Long-term</h3>
+                    <p class="text-xs font-bold text-slate-400 mb-4 uppercase">พ.ศ. 2566-2570</p>
+                    <p class="text-slate-600 mb-6 leading-relaxed">“ขอนแก่น 2570” การพัฒนายั่งยืนครอบคลุมทุกมิติ ทั้งสังคมสงบสุขและความร่วมมือ</p>
+                    <a href="#" class="font-bold text-sm inline-flex items-center">วิสัยทัศน์ <i data-lucide="arrow-right" class="ml-1 w-4 h-4"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div><h2 class="text-3xl font-black mb-2">อัปเดตข่าวสาร</h2><p class="text-slate-500">ติดตามความเคลื่อนไหวในพื้นที่</p></div>
+                <a href="https://www.facebook.com/share/p/1DF3AUpfQ8/" target="_blank" class="text-red-600 font-bold flex items-center">ข่าวทั้งหมด <i data-lucide="chevron-right" class="ml-1"></i></a>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- ข่าวที่ 1 -->
+                <a href="https://www.facebook.com/share/p/1DF3AUpfQ8/" target="_blank" class="group block cursor-pointer">
+                    <div class="h-64 bg-slate-200 rounded-2xl mb-6 overflow-hidden relative">
+                        <img src="image/news1.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500" alt="News 1">
+                        <span class="absolute top-4 left-4 bg-white px-3 py-1 rounded-lg text-[10px] font-bold uppercase shadow-sm">Flagship</span>
+                    </div>
+                    <div class="flex items-center text-[10px] font-bold text-slate-400 mb-3"><i data-lucide="calendar" class="w-3 h-3 mr-1"></i> 30 เม.ย. 2569 <span class="mx-2">•</span> <i data-lucide="map-pin" class="w-3 h-3 mr-1"></i> จ.ขอนแก่น</div>
+                    <h3 class="font-bold text-xl mb-3 line-clamp-2 group-hover:text-red-600 transition-all text-slate-900">กรรมการและที่ปรึกษามูลนิธิชุมชนขอนแก่นทศวรรษหน้าได้มีการนัดประชุม</h3>
+                    <p class="text-sm text-slate-500 line-clamp-3 leading-relaxed">โครงการบริหารจัดการน้ำเพื่อความยั่งยืน มุ่งเป้าเกษตรกรในพื้นที่แห้งแล้งเพื่อเพิ่มผลผลิต...</p>
+                </a>
+                <!-- ข่าวที่ 2 -->
+                <a href="https://www.facebook.com/share/p/18mZqY2BiZ/" target="_blank" class="group block cursor-pointer">
+                    <div class="h-64 bg-slate-200 rounded-2xl mb-6 overflow-hidden relative">
+                        <img src="image/news2.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500" alt="News 2">
+                        <span class="absolute top-4 left-4 bg-white px-3 py-1 rounded-lg text-[10px] font-bold uppercase shadow-sm">Quick Win</span>
+                    </div>
+                    <div class="flex items-center text-[10px] font-bold text-slate-400 mb-3"><i data-lucide="calendar" class="w-3 h-3 mr-1"></i> 5 ธ.ค. 2569 <span class="mx-2">•</span> <i data-lucide="map-pin" class="w-3 h-3 mr-1"></i> จ.ขอนแก่น</div>
+                    <h3 class="font-bold text-xl mb-3 line-clamp-2 group-hover:text-red-600 transition-all text-slate-900">เปิด "War Room ภาคประชาชน" เร่งช่วย "คนจนเมือง"</h3>
+                    <p class="text-sm text-slate-500 line-clamp-3 leading-relaxed">เปิดตัวแพลตฟอร์มสนับสนุนผู้ประกอบการรายย่อย เสริมสร้างความแข็งแกร่งให้ชุมชนเข้มแข็ง...</p>
+                </a>
+                <!-- ข่าวที่ 3 -->
+                <a href="https://www.facebook.com/share/p/1ES3ctDzkh/" target="_blank" class="group block cursor-pointer">
+                    <div class="h-64 bg-slate-200 rounded-2xl mb-6 overflow-hidden relative">
+                        <img src="image/news3.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500" alt="News 3">
+                        <span class="absolute top-4 left-4 bg-white px-3 py-1 rounded-lg text-[10px] font-bold uppercase shadow-sm">Long-term</span>
+                    </div>
+                    <div class="flex items-center text-[10px] font-bold text-slate-400 mb-3"><i data-lucide="calendar" class="w-3 h-3 mr-1"></i> 05 พ.ค. 2567 <span class="mx-2">•</span> <i data-lucide="map-pin" class="w-3 h-3 mr-1"></i> จ.ขอนแก่น</div>
+                    <h3 class="font-bold text-xl mb-3 line-clamp-2 group-hover:text-red-600 transition-all text-slate-900">ขอนแก่น 2570: เมืองแห่งโอกาสและการพัฒนาที่ยั่งยืน</h3>
+                    <p class="text-sm text-slate-500 line-clamp-3 leading-relaxed">เผยแผนยุทธศาสตร์ระยะยาว มุ่งเน้นการมีส่วนร่วมของพลเมืองในทุกภาคส่วนอย่างเท่าเทียม...</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-24 bg-red-600 text-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-3xl md:text-5xl font-black mb-8 leading-tight">“พลังองค์กร ชุมชน พลเมือง<br/>ก้าวสูู่่อนาคตที่ดีขึ้น”</h2>
+            <p class="text-red-100 text-lg mb-12 max-w-2xl mx-auto">ร่วมเป็นส่วนหนึ่งในการขับเคลื่อนจังหวัดขอนแก่นไปสู่ทศวรรษใหม่อย่างยั่งยืน</p>
+            <div class="flex flex-wrap justify-center gap-12">
+                <div class="text-center"><div class="text-4xl font-black mb-1">1.4k+</div><div class="text-[10px] font-bold uppercase tracking-widest opacity-80">Citizen Power</div></div>
+                <div class="text-center"><div class="text-4xl font-black mb-1">17</div><div class="text-[10px] font-bold uppercase tracking-widest opacity-80">SDG Goals</div></div>
+                <div class="text-center"><div class="text-4xl font-black mb-1">40+</div><div class="text-[10px] font-bold uppercase tracking-widest opacity-80">Flagship Projects</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Detailed Footer -->
+    <footer id="footer" class="bg-slate-900 text-slate-300 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand Info -->
+                <div class="col-span-1 lg:col-span-1">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 border-t-4 border-r-4 border-red-500 transform -skew-x-12"></div>
+                        <span class="text-white font-bold text-2xl uppercase tracking-tighter italic leading-none">Khon Kaen<br/><span class="text-sm tracking-widest font-normal text-slate-400">Next Decade</span></span>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-6">
+                        มูลนิธิชุมชนขอนแก่นทศวรรษหน้า สนับสนุนพลังพลเมืองก้าวไปสู่อนาคตที่ดีขึ้น มุ่งเน้นการมีส่วนร่วมและการพัฒนาที่ยั่งยืนของจังหวัดขอนแก่น
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-red-600 hover:text-white transition-all"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-red-600 hover:text-white transition-all"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-red-600 hover:text-white transition-all"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-red-600 hover:text-white transition-all"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 border-b border-slate-800 pb-2 inline-block">เมนูหลัก</h4>
+                    <ul class="space-y-4 text-sm font-medium">
+                        <li><a href="#" class="hover:text-red-500 transition-colors flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 mr-2"></i> หน้าหลัก</a></li>
+                        <li><a href="#strategy" class="hover:text-red-500 transition-colors flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 mr-2"></i> แผนยุทธศาสตร์</a></li>
+                        <li><a href="#dashboard" class="hover:text-red-500 transition-colors flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 mr-2"></i> ความคืบหน้า SDGs</a></li>
+                        <li><a href="#news" class="hover:text-red-500 transition-colors flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 mr-2"></i> ข่าวประชาสัมพันธ์</a></li>
+                        <li><a href="#" class="hover:text-red-500 transition-colors flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 mr-2"></i> ห้องสมุดความรู้</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 border-b border-slate-800 pb-2 inline-block">ข้อมูลการติดต่อ</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-red-500 mr-3 mt-0.5 shrink-0"></i>
+                            <span>เลขที่ 123/45 ถนนรื่นรมย์ ตำบลในเมือง อำเภอเมือง จังหวัดขอนแก่น 40000</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="phone" class="w-5 h-5 text-red-500 mr-3 shrink-0"></i>
+                            <a href="tel:043123456" class="hover:text-white transition-colors">043-123-456</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="mail" class="w-5 h-5 text-red-500 mr-3 shrink-0"></i>
+                            <a href="mailto:info@kknextdecade.org" class="hover:text-white transition-colors">info@kknextdecade.org</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="clock" class="w-5 h-5 text-red-500 mr-3 shrink-0"></i>
+                            <span>จันทร์ - ศุกร์: 08.30 - 16.30 น.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter / Call -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 border-b border-slate-800 pb-2 inline-block">สนับสนุนเรา</h4>
+                    <p class="text-sm mb-4 italic">ร่วมขับเคลื่อนเมืองขอนแก่นไปกับเรา</p>
+                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
+                        <p class="text-xs text-slate-400 mb-3">ลงชื่อเพื่อรับจดหมายข่าวสารล่าสุด</p>
+                        <div class="flex">
+                            <input type="email" placeholder="อีเมลของคุณ" class="bg-slate-900 border-none rounded-l-lg px-3 py-2 text-xs w-full focus:ring-1 focus:ring-red-500 outline-none">
+                            <button class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-r-lg transition-colors"><i data-lucide="send" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center p-3 bg-red-600/10 rounded-xl border border-red-600/20">
+                        <div class="bg-red-600 p-2 rounded-lg mr-3"><i data-lucide="heart" class="w-4 h-4 text-white"></i></div>
+                        <span class="text-xs font-bold text-white uppercase tracking-wider">บริจาคสนับสนุนโครงการ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <div class="text-[10px] uppercase tracking-widest font-bold">© 2024 KK NEXT DECADE Foundation. All rights reserved.</div>
+                <div class="flex space-x-6 text-[10px] font-bold uppercase tracking-wider">
+                    <a href="#" class="hover:text-white transition-colors">ข้อตกลงการใช้งาน</a>
+                    <a href="#" class="hover:text-white transition-colors">นโยบายความเป็นส่วนตัว</a>
+                    <a href="#" class="hover:text-white transition-colors">แผนผังเว็บไซต์</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) { 
+                navbar.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'py-2'); 
+                navbar.classList.remove('py-4'); 
+            } else { 
+                navbar.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'py-2'); 
+                navbar.classList.add('py-4'); 
+            }
+        });
+    </script>
+</body>
+</html>
